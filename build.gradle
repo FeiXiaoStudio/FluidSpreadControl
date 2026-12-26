@@ -74,3 +74,11 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+// Package the license scope and attribution with the mod.
+tasks.named('jar', Jar) {
+    from('LICENSE-SCOPE.md') { into 'META-INF/FluidSpreadControl' }
+    from('ASSET-LICENSE.txt') { into 'META-INF/FluidSpreadControl' }
+    from('THIRD_PARTY_NOTICES.md') { into 'META-INF/FluidSpreadControl' }
+    from('THIRD_PARTY_LICENSES') { into 'META-INF/FluidSpreadControl/THIRD_PARTY_LICENSES' }
+}
